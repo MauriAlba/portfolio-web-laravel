@@ -53,7 +53,7 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="mb-0">Proyectos</h6>
-                        <h3 class="mt-2 mb-0">0</h3>
+                        <h3 class="mt-2 mb-0">{{ \App\Models\Proyecto::count() }}</h3>
                     </div>
                     <i class="fas fa-project-diagram fa-3x opacity-50"></i>
                 </div>
@@ -86,7 +86,7 @@
                         </a>
                     </div>
                     <div class="col-md-3 mb-2">
-                        <a href="#" class="btn btn-outline-warning w-100">
+                        <a href="{{ route('proyectos.index') }}" class="btn btn-outline-warning w-100">
                             <i class="fas fa-project-diagram"></i> Proyectos
                         </a>
                     </div>

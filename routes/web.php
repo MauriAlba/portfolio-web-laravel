@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ExperienciaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\EducacionController;
 use App\Http\Controllers\Admin\HabilidadController;
+use App\Http\Controllers\Admin\ProyectoController;
 
 
 
@@ -34,6 +35,10 @@ Route::middleware('auth')->group(function () {
         HabilidadController::class
         
     );
+
+    Route::resource(
+        'admin/proyectos',
+        ProyectoController::class);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

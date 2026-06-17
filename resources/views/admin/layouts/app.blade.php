@@ -93,7 +93,8 @@
                             <i class="fas fa-chart-line"></i> Habilidades
                         </a>
                         
-                        <a class="nav-link" href="#">
+                        <a class="nav-link {{ request()->routeIs('admin.proyectos.*') ? 'active' : '' }}" 
+                            href="{{ route('proyectos.index') }}">
                             <i class="fas fa-project-diagram"></i> Proyectos
                         </a>
                         
