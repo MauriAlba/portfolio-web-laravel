@@ -3,63 +3,79 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Habilidad;
 use Illuminate\Http\Request;
 
 class HabilidadController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $habilidades = Habilidad::orderBy(
+            'porcentaje',
+            'desc'
+        )->get();
+
+        return view(
+            'admin.habilidades.index',
+            compact('habilidades')
+        );
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
-        //
+        return view('admin.habilidades.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|max:100',
+            'porcentaje' => 'required|integer|min:0|max:100',
+        ]);
+
+        Habilidad::create([
+            'nombre' => $request->nombre,
+            'porcentaje' => $request->porcentaje,
+            'persona_id' => 1,
+        ]);
+
+        return redirect()
+            ->route('habilidades.index')
+            ->with('success', 'Habilidad creada correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Habilidad $habilidade)
     {
-        //
+        return view(
+            'admin.habilidades.edit',
+            ['habilidad' => $habilidade]
+        );
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Habilidad $habilidade)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|max:100',
+            'porcentaje' => 'required|integer|min:0|max:100',
+        ]);
+
+        $habilidade->update([
+            'nombre' => $request->nombre,
+            'porcentaje' => $request->porcentaje,
+        ]);
+
+        return redirect()
+            ->route('habilidades.index')
+            ->with('success', 'Habilidad actualizada.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Habilidad $habilidade)
     {
-        //
-    }
+        $habilidade->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()
+            ->route('habilidades.index')
+            ->with('success', 'Habilidad eliminada.');
     }
 }

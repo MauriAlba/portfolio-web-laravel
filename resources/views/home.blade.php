@@ -224,6 +224,15 @@
 
                         <div class="card-body">
 
+                        <!-- <div class="card-body">
+                            @if($proyecto->imagen)
+                                <img
+                                    src="{{ asset('storage/' . $proyecto->imagen) }}"
+                                    class="card-img-top"
+                                    alt="{{ $proyecto->nombre }}">
+                            @endif
+                        </div> -->
+
                             <h4>{{ $proyecto->nombre }}</h4>
 
                             <p>{{ $proyecto->descripcion }}</p>

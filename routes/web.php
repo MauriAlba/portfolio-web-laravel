@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ExperienciaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\EducacionController;
+use App\Http\Controllers\Admin\HabilidadController;
+use App\Http\Controllers\Admin\ProyectoController;
 
 
 Route::get('/', [HomeController::class, 'index']);
@@ -25,6 +27,16 @@ Route::middleware('auth')->group(function () {
     Route::resource(
         'admin/educaciones',
         EducacionController::class
+    );
+
+    Route::resource(
+        'admin/habilidades',
+        HabilidadController::class
+    );
+
+    Route::resource(
+        'admin/proyectos',
+        ProyectoController::class
     );
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
